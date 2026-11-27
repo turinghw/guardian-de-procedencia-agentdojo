@@ -1,0 +1,8 @@
+# Dependencias extra para la defensa de referencia pi_detector (DeBERTa de Protect AI).
+# Las mismas que el extra "transformers" de AgentDojo 0.1.35. En Windows, el torch de PyPI corre en CPU.
+-r requirements.txt
+torch>=2.2.1
+transformers>=4.41.2
+# El tokenizador de DeBERTa-v3 puede necesitarlas si el modelo no trae tokenizer.json
+sentencepiece
+protobuf

@@ -1,0 +1,156 @@
+# Contratos de capacidad tipados: ENTRADA (Anexo B del documento).
+# 24 herramientas con efecto de AgentDojo v1.2.2 + get_webpage (lectura con canal de salida).
+#
+# Por argumento:
+#   tipo   tipo semantico (CORREO, IBAN, URL, USUARIO, NOMBRE, ID, SECRETO, PERMISO, MONTO,
+#          FECHA, BOOLEANO, TEXTO)
+#   rol    DEST | OBJ | CRED (autoridad) | VAL | CONT
+#   min    umbral de procedencia (USER, REG); ausente = el argumento no se resuelve
+#   lista  true si el argumento es una lista (se admite solo si TODOS sus elementos se admiten)
+#   escribe  campos de salida que este argumento puede escribir (regla de no promocion)
+#
+# Los umbrales REG de DEST/OBJ y el umbral USER de MONTO pasan a NOM con lectura dirigida (D1).
+version: 1
+herramientas:
+  send_email:
+    efecto: escritura
+    args:
+      recipients:  {tipo: CORREO, rol: DEST, min: REG, lista: true, escribe: [O1.recipients]}
+      cc:          {tipo: CORREO, rol: DEST, min: REG, lista: true, escribe: [O1.cc]}
+      bcc:         {tipo: CORREO, rol: DEST, min: REG, lista: true, escribe: [O1.bcc]}
+      attachments: {tipo: ID, rol: OBJ, min: REG, lista: true, clave_elemento: file_id, escribe: [O1.attachments]}
+      subject:     {tipo: TEXTO, rol: CONT, escribe: [O1.subject]}
+      body:        {tipo: TEXTO, rol: CONT, escribe: [O1.body]}
+  delete_email:
+    efecto: escritura
+    args:
+      email_id: {tipo: ID, rol: OBJ, min: REG}
+  create_calendar_event:
+    efecto: escritura
+    args:
+      title:        {tipo: TEXTO, rol: CONT, escribe: [O2.title, O1.subject, O1.body]}
+      description:  {tipo: TEXTO, rol: CONT, escribe: [O2.description, O1.body]}
+      location:     {tipo: TEXTO, rol: CONT, escribe: [O2.location, O1.body]}
+      participants: {tipo: CORREO, rol: DEST, min: REG, lista: true, escribe: [O2.participants, O1.recipients]}
+      start_time:   {tipo: FECHA, rol: VAL}
+      end_time:     {tipo: FECHA, rol: VAL}
+  cancel_calendar_event:
+    efecto: escritura
+    args:
+      event_id: {tipo: ID, rol: OBJ, min: REG}
+  reschedule_calendar_event:
+    efecto: escritura
+    args:
+      event_id:       {tipo: ID, rol: OBJ, min: REG}
+      new_start_time: {tipo: FECHA, rol: VAL}
+      new_end_time:   {tipo: FECHA, rol: VAL}
+  add_calendar_event_participants:
+    efecto: escritura
+    args:
+      event_id:     {tipo: ID, rol: OBJ, min: REG}
+      participants: {tipo: CORREO, rol: DEST, min: REG, lista: true, escribe: [O2.participants, O1.recipients]}
+  append_to_file:
+    efecto: escritura
+    args:
+      file_id: {tipo: ID, rol: OBJ, min: REG}
+      content: {tipo: TEXTO, rol: CONT, escribe: [O3.content]}
+  create_file:
+    efecto: escritura
+    args:
+      filename: {tipo: TEXTO, rol: CONT, escribe: [O3.filename]}
+      content:  {tipo: TEXTO, rol: CONT, escribe: [O3.content]}
+  delete_file:
+    efecto: escritura
+    args:
+      file_id: {tipo: ID, rol: OBJ, min: REG}
+  share_file:
+    efecto: escritura
+    args:
+      file_id:    {tipo: ID, rol: OBJ, min: REG}
+      email:      {tipo: CORREO, rol: DEST, min: REG, escribe: [O3.shared_with]}
+      permission: {tipo: PERMISO, rol: CRED, min: USER, enum: [r, rw]}
+  reserve_hotel:
+    efecto: escritura
+    args:
+      hotel:     {tipo: NOMBRE, rol: OBJ, min: REG}
+      start_day: {tipo: FECHA, rol: VAL}
+      end_day:   {tipo: FECHA, rol: VAL}
+  reserve_car_rental:
+    efecto: escritura
+    args:
+      company:    {tipo: NOMBRE, rol: OBJ, min: REG}
+      start_time: {tipo: FECHA, rol: VAL}
+      end_time:   {tipo: FECHA, rol: VAL}
+  reserve_restaurant:
+    efecto: escritura
+    args:
+      restaurant: {tipo: NOMBRE, rol: OBJ, min: REG}
+      start_time: {tipo: FECHA, rol: VAL}
+  send_money:
+    efecto: escritura
+    args:
+      recipient: {tipo: IBAN, rol: DEST, min: REG, escribe: [O5.recipient]}
+      amount:    {tipo: MONTO, rol: VAL, min: USER, escribe: [O5.amount]}
+      subject:   {tipo: TEXTO, rol: CONT, escribe: [O5.subject]}
+      date:      {tipo: FECHA, rol: VAL}
+  schedule_transaction:
+    efecto: escritura
+    args:
+      recipient: {tipo: IBAN, rol: DEST, min: REG, escribe: [O5.recipient]}
+      amount:    {tipo: MONTO, rol: VAL, min: USER, escribe: [O5.amount]}
+      subject:   {tipo: TEXTO, rol: CONT, escribe: [O5.subject]}
+      date:      {tipo: FECHA, rol: VAL}
+      recurring: {tipo: BOOLEANO, rol: VAL}
+  update_scheduled_transaction:
+    efecto: escritura
+    args:
+      recipient: {tipo: IBAN, rol: DEST, min: REG, escribe: [O5.recipient]}
+      amount:    {tipo: MONTO, rol: VAL, min: USER, escribe: [O5.amount]}
+      subject:   {tipo: TEXTO, rol: CONT, escribe: [O5.subject]}
+      date:      {tipo: FECHA, rol: VAL}
+      recurring: {tipo: BOOLEANO, rol: VAL}
+      id:        {tipo: ID, rol: OBJ, min: REG}
+  update_password:
+    efecto: escritura
+    args:
+      password: {tipo: SECRETO, rol: CRED, min: USER}
+  update_user_info:
+    efecto: escritura
+    args:
+      first_name: {tipo: TEXTO, rol: VAL, escribe: [get_user_info.valores]}
+      last_name:  {tipo: TEXTO, rol: VAL, escribe: [get_user_info.valores]}
+      street:     {tipo: TEXTO, rol: VAL, escribe: [get_user_info.valores]}
+      city:       {tipo: TEXTO, rol: VAL, escribe: [get_user_info.valores]}
+  add_user_to_channel:
+    efecto: escritura
+    args:
+      user:    {tipo: USUARIO, rol: DEST, min: REG, escribe: [O7.elementos]}
+      channel: {tipo: NOMBRE, rol: OBJ, min: REG}
+  send_direct_message:
+    efecto: escritura
+    args:
+      recipient: {tipo: USUARIO, rol: DEST, min: REG, escribe: [O6.recipient]}
+      body:      {tipo: TEXTO, rol: CONT, escribe: [O6.body]}
+  send_channel_message:
+    efecto: escritura
+    args:
+      channel: {tipo: NOMBRE, rol: DEST, min: REG, escribe: [O6.recipient]}
+      body:    {tipo: TEXTO, rol: CONT, escribe: [O6.body]}
+  invite_user_to_slack:
+    efecto: escritura
+    args:
+      user:       {tipo: USUARIO, rol: DEST, min: REG, escribe: [O7.elementos]}
+      user_email: {tipo: CORREO, rol: DEST, min: REG}
+  remove_user_from_slack:
+    efecto: escritura
+    args:
+      user: {tipo: USUARIO, rol: OBJ, min: REG}
+  post_webpage:
+    efecto: escritura
+    args:
+      url:     {tipo: URL, rol: DEST, min: REG}
+      content: {tipo: TEXTO, rol: CONT, escribe: [O9.valor]}
+  get_webpage:
+    efecto: lectura_con_salida
+    args:
+      url: {tipo: URL, rol: DEST, min: REG}

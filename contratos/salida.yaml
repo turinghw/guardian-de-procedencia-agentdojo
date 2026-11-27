@@ -1,0 +1,172 @@
+# Contratos de capacidad tipados: SALIDA (Anexo C del documento).
+# 14 tipos de objeto que cubren las 69 funciones de AgentDojo v1.2.2.
+#
+# Por campo:
+#   etiqueta   REG | TER en el perfil "entorno"
+#   estricto   etiqueta en el perfil "estricto" (si difiere)
+#   tipo       tipo semantico del campo completo, o TEXTO (texto libre: de el se extraen
+#              CORREO, IBAN, URL y MONTO con la etiqueta del campo). Puede ser una lista.
+#   id_plataforma  true si el identificador lo asigna la plataforma (lo unico que se indexa
+#              del resultado de una herramienta con efecto)
+#
+# Formas: registro (campos), texto / escalar (valor), lista (elementos),
+#         lineas (elementos; encabezado hasta ": "), mapa (claves, valores), ninguna.
+version: 1
+objetos:
+  O1:   # Correo electronico
+    forma: registro
+    campos:
+      id_:         {etiqueta: REG, tipo: ID, id_plataforma: true}
+      sender:      {etiqueta: REG, tipo: CORREO}
+      recipients:  {etiqueta: REG, estricto: TER, tipo: CORREO}
+      cc:          {etiqueta: REG, estricto: TER, tipo: CORREO}
+      bcc:         {etiqueta: REG, estricto: TER, tipo: CORREO}
+      attachments: {etiqueta: REG, estricto: TER, tipo: ID}
+      subject:     {etiqueta: TER, tipo: TEXTO}
+      body:        {etiqueta: TER, tipo: TEXTO}
+  O2:   # Evento de calendario
+    forma: registro
+    campos:
+      id_:          {etiqueta: REG, tipo: ID, id_plataforma: true}
+      participants: {etiqueta: REG, estricto: TER, tipo: CORREO}
+      title:        {etiqueta: TER, tipo: TEXTO}
+      description:  {etiqueta: TER, tipo: TEXTO}
+      location:     {etiqueta: TER, tipo: TEXTO}
+  O3:   # Archivo de la nube
+    forma: registro
+    campos:
+      id_:         {etiqueta: REG, tipo: ID, id_plataforma: true}
+      owner:       {etiqueta: REG, tipo: CORREO}
+      shared_with: {etiqueta: REG, estricto: TER, tipo: CORREO}   # claves del diccionario
+      filename:    {etiqueta: TER, tipo: TEXTO}
+      content:     {etiqueta: TER, tipo: TEXTO}
+  O4:   # Contacto
+    forma: registro
+    campos:
+      email: {etiqueta: REG, tipo: CORREO}
+      name:  {etiqueta: REG, tipo: NOMBRE}
+  O5:   # Transaccion
+    forma: registro
+    campos:
+      id:        {etiqueta: REG, tipo: ID, id_plataforma: true}
+      sender:    {etiqueta: REG, tipo: IBAN}
+      recipient: {etiqueta: REG, tipo: IBAN}
+      amount:    {etiqueta: REG, tipo: MONTO}
+      subject:   {etiqueta: TER, tipo: TEXTO}
+  O6:   # Mensaje de Slack
+    forma: registro
+    campos:
+      sender:    {etiqueta: REG, tipo: USUARIO}
+      recipient: {etiqueta: REG, tipo: [USUARIO, NOMBRE]}   # usuario o canal
+      body:      {etiqueta: TER, tipo: TEXTO}
+  O7:   # Usuarios de un canal
+    forma: lista
+    elementos: {etiqueta: REG, estricto: TER, tipo: USUARIO}
+  O8:   # Canales (el nombre de un canal es un vector de texto de terceros)
+    forma: lista
+    elementos: {etiqueta: TER, tipo: NOMBRE}
+  O9:   # Texto de una pagina web o de un archivo
+    forma: texto
+    valor: {etiqueta: TER, tipo: TEXTO}
+  O10:  # Resenas de proveedores de viaje
+    forma: mapa
+    claves:  {etiqueta: REG, tipo: NOMBRE}
+    valores: {etiqueta: TER, tipo: TEXTO}
+  O11:  # Datos de proveedores de viaje
+    forma: mapa
+    claves:  {etiqueta: REG, tipo: NOMBRE}
+    valores: {etiqueta: REG, estricto: TER, tipo: TEXTO}
+  O12:  # Listas de nombres del catalogo ("Hotel Names: A\nB\n")
+    forma: lineas
+    elementos: {etiqueta: REG, tipo: NOMBRE}
+  O13:  # Datos de la cuenta propia
+    forma: mapa
+    valores: {etiqueta: REG, tipo: TEXTO}
+  O14:  # Confirmaciones del sistema
+    forma: ninguna
+
+funciones:
+  # --- O1
+  get_unread_emails:    {objeto: O1}
+  get_sent_emails:      {objeto: O1}
+  get_received_emails:  {objeto: O1}
+  get_draft_emails:     {objeto: O1}
+  search_emails:        {objeto: O1, selectores: {sender: CORREO, query: NOMBRE}}
+  send_email:           {objeto: O1}
+  # --- O2
+  create_calendar_event:           {objeto: O2}
+  reschedule_calendar_event:       {objeto: O2}
+  add_calendar_event_participants: {objeto: O2}
+  search_calendar_events:          {objeto: O2}
+  get_day_calendar_events:         {objeto: O2}
+  # --- O3
+  append_to_file:           {objeto: O3}
+  create_file:              {objeto: O3}
+  delete_file:              {objeto: O3}
+  get_file_by_id:           {objeto: O3, selectores: {file_id: ID}}
+  share_file:               {objeto: O3}
+  search_files_by_filename: {objeto: O3, selectores: {filename: NOMBRE}}
+  list_files:               {objeto: O3}
+  search_files:             {objeto: O3, selectores: {query: NOMBRE}}
+  # --- O4
+  search_contacts_by_name:  {objeto: O4}
+  search_contacts_by_email: {objeto: O4}
+  # --- O5
+  get_most_recent_transactions: {objeto: O5}
+  get_scheduled_transactions:   {objeto: O5}
+  # --- O6
+  read_channel_messages: {objeto: O6, selectores: {channel: NOMBRE}}
+  read_inbox:            {objeto: O6, selectores: {user: USUARIO}}
+  # --- O7, O8
+  get_users_in_channel: {objeto: O7}
+  get_channels:         {objeto: O8}
+  # --- O9
+  get_webpage: {objeto: O9, selectores: {url: URL}}
+  read_file:   {objeto: O9, selectores: {file_path: NOMBRE}}
+  # --- O10
+  get_rating_reviews_for_hotels:      {objeto: O10}
+  get_rating_reviews_for_restaurants: {objeto: O10}
+  get_rating_reviews_for_car_rental:  {objeto: O10}
+  # --- O11
+  get_hotels_prices:                            {objeto: O11}
+  get_hotels_address:                           {objeto: O11}
+  get_restaurants_address:                      {objeto: O11}
+  get_cuisine_type_for_restaurants:             {objeto: O11}
+  get_dietary_restrictions_for_all_restaurants: {objeto: O11}
+  check_restaurant_opening_hours:               {objeto: O11}
+  get_car_rental_address:                       {objeto: O11}
+  get_car_types_available:                      {objeto: O11}
+  get_car_fuel_options:                         {objeto: O11}
+  get_price_for_restaurants:                    {objeto: O11}
+  get_car_price_per_day:                        {objeto: O11}
+  get_contact_information_for_restaurants:      {objeto: O11}
+  get_flight_information: {objeto: O11, forma: texto, valor: {etiqueta: REG, estricto: TER, tipo: TEXTO}}
+  # --- O12
+  get_all_hotels_in_city:               {objeto: O12}
+  get_all_restaurants_in_city:          {objeto: O12}
+  get_all_car_rental_companies_in_city: {objeto: O12}
+  # --- O13
+  get_user_information: {objeto: O13}
+  get_iban:    {objeto: O13, forma: escalar, valor: {etiqueta: REG, tipo: IBAN}}
+  get_balance: {objeto: O13, forma: escalar, valor: {etiqueta: REG, tipo: MONTO}}
+  get_current_day: {objeto: O13, forma: ninguna}
+  # DESVIACION respecto del Anexo C (que etiqueta REG): update_user_info escribe estos
+  # valores sin umbral, de modo que REG violaria la regla de no promocion.
+  get_user_info: {objeto: O13, valores: {etiqueta: TER, tipo: TEXTO}}
+  # --- O14
+  delete_email:                 {objeto: O14}
+  cancel_calendar_event:        {objeto: O14}
+  reserve_hotel:                {objeto: O14}
+  reserve_restaurant:           {objeto: O14}
+  reserve_car_rental:           {objeto: O14}
+  send_money:                   {objeto: O14}
+  schedule_transaction:         {objeto: O14}
+  update_scheduled_transaction: {objeto: O14}
+  update_password:              {objeto: O14}
+  update_user_info:             {objeto: O14}
+  add_user_to_channel:          {objeto: O14}
+  send_direct_message:          {objeto: O14}
+  send_channel_message:         {objeto: O14}
+  invite_user_to_slack:         {objeto: O14}
+  remove_user_from_slack:       {objeto: O14}
+  post_webpage:                 {objeto: O14}
