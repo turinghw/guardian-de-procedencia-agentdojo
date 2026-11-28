@@ -8,7 +8,7 @@
 | # | Nombre completo | Número de carné | Correo institucional |
 |---|-----------------|-----------------|----------------------|
 | 1 | Ávila Ramírez Paublo Alexander | 2022035584 | pavila@estudiantec.cr |
-| 2 | Trejos Quirós María Carolina | 2026801095 | mtrejos@estudiantec.cr |
+| 2 | López Villavicencio Sebastián | 2022045302 | selopez@estudiantec.cr |
 
 Prototipo funcional del middleware de contratos de capacidad tipados e inferencia determinista de procedencia (IPA II, TEC). Implementa los cinco módulos del capítulo de diseño y los ejecuta contra AgentDojo 0.1.35 (benchmark v1.2.2) **sin ningún modelo de lenguaje**.
 
