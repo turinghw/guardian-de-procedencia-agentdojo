@@ -189,7 +189,7 @@ def test_modo_a_en_dos_tareas_de_usuario(suites):
 
     # 6) El informe contiene las secciones esperadas.
     texto = lavado_a.informe(fs)
-    assert "## H1" in texto and "| T3 |" in texto
+    assert "## Idea 1" in texto and "| T3 |" in texto
 
 
 # ---------------------------------------------------------------------------
