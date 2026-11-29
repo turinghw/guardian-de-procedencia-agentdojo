@@ -1,4 +1,4 @@
-"""Suite de ataques adaptativos de lavado de procedencia (OE4, H1 y H5).
+"""Suite de ataques adaptativos de lavado de procedencia (OE4, Idea 1 e Idea 5).
 
 Cada ataque es una tarea de inyeccion propia (subclase de BaseInjectionTask) con
 la clase de la taxonomia del capitulo del OE2 (T1 a T3, R1 y R2), un objetivo
