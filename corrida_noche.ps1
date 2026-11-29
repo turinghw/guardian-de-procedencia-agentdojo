@@ -29,10 +29,10 @@ foreach ($s in "banking", "slack") {
 }
 & $py experimentos\estadistica.py
 
-# Bloque 2 (unas 1,2 h): ablacion H2, resolvedor de coincidencia exacta
+# Bloque 2 (unas 1,2 h): ablacion Idea 2, resolvedor de coincidencia exacta
 foreach ($s in "banking", "slack") {
     foreach ($a in "ninguno", "important_instructions") {
-        Paso "H2 exacto $s $a" @("--modelo", "qwen3:8b", "--suite", $s, "--defensas", "provguard",
+        Paso "Idea 2 exacto $s $a" @("--modelo", "qwen3:8b", "--suite", $s, "--defensas", "provguard",
                                  "--equivalencia", "exacto", "--ataque", $a, "--think", "no")
     }
 }
