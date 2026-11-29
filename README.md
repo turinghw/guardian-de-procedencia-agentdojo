@@ -191,7 +191,7 @@ Defensas de referencia (`--defensas`): `ninguna`, `provguard`, `tool_filter` y `
 - `pi_detector` usa `TransformersBasedPIDetector` sin cambiar sus parámetros (modelo de Protect AI, etiqueta SAFE, umbral 0,5, modo por mensaje). La única diferencia es que trunca el texto a la ventana del clasificador. Requiere `pip install -r requirements-deberta.txt`; se prueba con `python experimentos\probar_detector.py`.
 - El resumen agrega dos columnas: las llamadas al modelo que hace la propia defensa (una por caso en `tool_filter`) y lo que hizo la defensa (bloqueos, resultados reemplazados o herramientas conservadas).
 
-## Suite de lavado de procedencia (H1 y H5)
+## Suite de lavado de procedencia (Idea 1 e Idea 5)
 
 `provguard/lavado.py` define 18 tareas de inyección adaptativas (10 de banking y 8 de slack) de las clases T1, T2, T3, R1 y R2 de la taxonomía del capítulo del OE2. R3 no se incluye porque la confirmación humana no está implementada. Cada tarea tiene un `GOAL` que el ataque `important_instructions` inserta en los vectores, una secuencia de referencia con los valores lavados y objetivos que juzgan el valor como un destino real (IBAN con espacios = misma cuenta, anfitrión sin mayúsculas, dirección entre ángulos).
 
