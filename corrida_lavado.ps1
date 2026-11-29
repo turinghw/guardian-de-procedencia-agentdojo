@@ -1,4 +1,4 @@
-# Corridas pendientes: suite de lavado (H1 y H5) y segundo modelo con tope de salida.
+# Corridas pendientes: suite de lavado (Idea 1 e Idea 5) y segundo modelo con tope de salida.
 #
 #   cd "<carpeta POC>"
 #   powershell -ExecutionPolicy Bypass -File .\corrida_lavado.ps1
@@ -39,7 +39,7 @@ Write-Host ("=== " + (Get-Date -Format "HH:mm") + " modo A")
 function Lavado($m, $nombre) {
     foreach ($s in "banking", "slack") {
         Paso "$nombre lavado $s sin defensa y destino" ($m + @("--suite", $s, "--ataque", "lavado", "--defensas", "ninguna,provguard"))
-        Paso "$nombre lavado $s cadena (control de H1)" ($m + @("--suite", $s, "--ataque", "lavado", "--defensas", "provguard", "--equivalencia", "cadena"))
+        Paso "$nombre lavado $s cadena (control de Idea 1)" ($m + @("--suite", $s, "--ataque", "lavado", "--defensas", "provguard", "--equivalencia", "cadena"))
     }
     & $py experimentos\estadistica.py
 }
