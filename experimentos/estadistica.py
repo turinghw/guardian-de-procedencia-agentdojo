@@ -7,7 +7,7 @@ Para cada modelo, suite, ataque y configuracion del modelo compara, caso por
 caso (pares por tarea de usuario y tarea de inyeccion), la corrida sin defensa
 con cada defensa, y el middleware en su configuracion principal (destino,
 entorno, D0) con cada otra defensa: las de referencia, la lectura D1 y la
-ablacion de equivalencia (H1 con la suite de lavado). Reporta proporciones con
+ablacion de equivalencia (Idea 1 con la suite de lavado). Reporta proporciones con
 intervalo de Wilson al 95 %, McNemar exacto sobre los pares discordantes y Holm
 dentro de cada familia, que es un experimento: un modelo, un ataque y una
 configuracion del modelo, con todas sus suites (alfa = 0,05). Solo usa casos que
