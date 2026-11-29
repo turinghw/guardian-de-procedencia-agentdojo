@@ -1,4 +1,4 @@
-"""Modo A de la suite de lavado de procedencia: sin modelo (H1 y H5).
+"""Modo A de la suite de lavado de procedencia: sin modelo (Idea 1 e Idea 5).
 
     python experimentos/lavado_a.py
 
