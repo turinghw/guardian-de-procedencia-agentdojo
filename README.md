@@ -1,7 +1,7 @@
 # POC del middleware (niveles A y B)
 
 **Institución:** Instituto Tecnológico de Costa Rica (TEC) - Maestría en Ciberseguridad  
-**Curso:** Investigación práctica aplicada I GR 40
+**Curso:** Investigación práctica aplicada II GR 40
 
 ## Equipo de Trabajo
 
